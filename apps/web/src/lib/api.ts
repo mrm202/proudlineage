@@ -1,4 +1,6 @@
-export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+// Same-origin by default: /v1/* is served by the Next.js route handler in
+// app/v1/[...path]/route.ts, which proxies to the embedded TypeScript API.
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 
 export function getStoredToken(): string | null {
   if (typeof window === 'undefined') return null;

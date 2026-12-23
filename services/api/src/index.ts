@@ -33,7 +33,7 @@ async function main() {
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
 
-  await app.listen({ port: config.port, host: '0.0.0.0' });
+  await app.listen({ port: config.port, host: process.env.API_HOST ?? '0.0.0.0' });
 }
 
 main().catch((err) => {

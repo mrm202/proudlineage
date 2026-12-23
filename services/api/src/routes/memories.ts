@@ -270,8 +270,14 @@ export function registerMemoryAndTimelineRoutes(app: FastifyInstance, pool: pg.P
             message: 'Recording was already submitted for processing.',
           };
         }
-        if (!mem.cloud_ai_opt_in) {
-          return { memory: mem, queued: false, message: 'Audio saved safely (Cloud AI opt-in is disabled).' };
+        if (!mem.cloud_ai_opt_in || !config.aiWorkerUrl) {
+          return {
+            memory: mem,
+            queued: false,
+            message: mem.cloud_ai_opt_in
+              ? 'Audio saved safely (AI transcription service is not enabled).'
+              : 'Audio saved safely (Cloud AI opt-in is disabled).',
+          };
         }
 
         // Collect up to 50 vault-specific relative names & hometowns for Sarvam saaras:v4 Keyterm Prompting

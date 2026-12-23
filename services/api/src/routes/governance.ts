@@ -314,8 +314,9 @@ export function registerGovernanceRoutes(app: FastifyInstance, pool: pg.Pool, co
       const bytes = Buffer.from(body.base64_content, 'base64');
       const parsed = await parseGedcomInput(bytes, body.filename);
 
-      // Call Python AI Worker Splink 4 deduplication against existing vault members
+      // Call Python AI Worker Splink 4 deduplication against existing vault members (optional)
       const dedupCandidates: Record<string, { matched_person_id: string; match_probability: number }> = {};
+      if (config.aiWorkerUrl) {
       try {
         const existingPersons = await withVaultTransaction(pool, ctx, async (client) => {
           const res = await client.query(
@@ -353,6 +354,7 @@ export function registerGovernanceRoutes(app: FastifyInstance, pool: pg.Pool, co
       } catch {
         // Worker unreachable: stage cleanly with CREATE_NEW and surface warning
         parsed.warnings.push('Splink 4 worker unavailable during staging; manual merge preview available.');
+      }
       }
 
       const batch = await withVaultTransaction(pool, ctx, async (client) => {
