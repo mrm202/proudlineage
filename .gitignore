@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+dist-lib/
+.next/
+out/
+build/
+*.tsbuildinfo
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs & coverage
+*.log
+npm-debug.log*
+logs/
+coverage/
+.nyc_output/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local DB / temp
+*.sqlite
+*.sqlite3
+*.db
+tmp/
+temp/

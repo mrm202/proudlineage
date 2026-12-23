@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "ProudLineage",
+    "slug": "proudlineage",
+    "version": "3.0.0",
+    "scheme": "proudlineage",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "bundleIdentifier": "app.proudlineage.mobile",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "Record consented elder voice memories for your private family vault."
+      }
+    },
+    "android": {
+      "package": "app.proudlineage.mobile",
+      "permissions": ["RECORD_AUDIO"]
+    }
+  }
+}

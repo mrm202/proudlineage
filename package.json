@@ -1,0 +1,26 @@
+{
+  "name": "proudlineage",
+  "version": "3.0.0",
+  "private": true,
+  "description": "ProudLineage — Culturally Intelligent Indian and Global NRI Family Knowledge Platform",
+  "workspaces": [
+    "packages/*",
+    "services/api",
+    "apps/web",
+    "apps/mobile"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev:api": "npm run dev --workspace=@proudlineage/api",
+    "dev:web": "npm run dev --workspace=@proudlineage/web",
+    "dev:mobile": "npm run start --workspace=@proudlineage/mobile",
+    "db:migrate": "node db/scripts/migrate.mjs",
+    "db:seed": "node db/scripts/seed.mjs",
+    "db:seed:public": "node db/scripts/download-public-lineages.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
